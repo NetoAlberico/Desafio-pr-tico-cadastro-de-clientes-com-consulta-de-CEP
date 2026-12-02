@@ -1,0 +1,39 @@
+@api = http://localhost:5080
+
+### Consultar CEP válido
+GET {{api}}/api/cep/01310100
+
+### CEP com formato inválido (400)
+GET {{api}}/api/cep/123
+
+### CEP inexistente (404)
+GET {{api}}/api/cep/99999999
+
+### Listar clientes
+GET {{api}}/api/clientes
+
+### Cadastrar cliente
+POST {{api}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "Maria da Silva",
+  "telefone": "(11) 98765-4321",
+  "cep": "01310-100",
+  "logradouro": "Avenida Paulista",
+  "numero": "1578",
+  "complemento": "Sala 12",
+  "bairro": "Bela Vista",
+  "cidade": "São Paulo",
+  "uf": "SP"
+}
+
+### Cadastro inválido (400 com erros por campo)
+POST {{api}}/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "",
+  "telefone": "123",
+  "cep": "abc"
+}
